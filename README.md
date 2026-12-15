@@ -4,6 +4,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
+[![CI](https://github.com/nknwxhcmdbcems-lgtm/mem-router/actions/workflows/ci.yml/badge.svg)](https://github.com/nknwxhcmdbcems-lgtm/mem-router/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-brightgreen.svg)](#)
