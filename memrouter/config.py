@@ -21,6 +21,8 @@ MIRROR_DIR = VAULT / "AI共享记忆" / "记忆库"
 MIRROR_ENTRY = VAULT / "AI共享记忆" / "00-入口与规则.md"
 
 HERMES_HOME = Path(os.environ.get("HERMES_HOME", str(HOME / ".hermes")))
+CLAUDE_HOME = Path(os.environ.get("CLAUDE_HOME", str(HOME / ".claude")))
+CURSOR_HOME = Path(os.environ.get("CURSOR_HOME", str(HOME / ".cursor")))
 
 HOT_BUDGET_DEFAULT = 1200
 
@@ -30,6 +32,22 @@ INJECT_TARGETS = [
         "agent": "codex",
         "label": "Codex",
         "path": HOME / ".codex" / "AGENTS.md",
+        "mode": "append",
+        "style": "full",
+        "budget": 1400,
+    },
+    {
+        "agent": "claude_code",
+        "label": "Claude Code",
+        "path": CLAUDE_HOME / "CLAUDE.md",
+        "mode": "append",
+        "style": "full",
+        "budget": 1400,
+    },
+    {
+        "agent": "cursor",
+        "label": "Cursor",
+        "path": CURSOR_HOME / "rules" / "mem-router.mdc",
         "mode": "append",
         "style": "full",
         "budget": 1400,
@@ -67,6 +85,8 @@ HARVEST_SOURCES = [
     "hermes_notes",  # $MEM_ROUTER_VAULT/Hermes记忆/*.md
     "hermes_db",    # $HERMES_HOME/memory_system/data/memory.db (read-only)
     "codex",        # ~/.codex/memories/{MEMORY,memory_summary}.md
+    "claude_code",  # $CLAUDE_HOME/CLAUDE.md & projects/*/memory/*.md
+    "cursor",       # $CURSOR_HOME/rules/*.{mdc,md} & .cursorrules
     "workbuddy",    # ~/.workbuddy-ai/{MEMORY,USER}.md
     "obsidian",     # $MEM_ROUTER_VAULT/AI共享记忆
 ]

@@ -3,7 +3,7 @@
 [English](README.md) | 简体中文
 
 一个本地 SQLite 记忆库 + 一条 `mem` 命令 + 多端常驻文件受控注入。
-纯 Python 标准库实现（**零第三方依赖**），不替代任何 Agent 的原生记忆，而是把 **Codex / Hermes / DSH / WorkBuddy / Obsidian** 的记忆自动收割、去重、排序后路由给所有 Agent。
+纯 Python 标准库实现（**零第三方依赖**），不替代任何 Agent 的原生记忆，而是把 **Codex / Claude Code / Cursor / Hermes / DSH / WorkBuddy / Obsidian** 的记忆自动收割、去重、排序后路由给所有 Agent。
 
 ## 为什么做 MemRouter
 
@@ -21,6 +21,8 @@
 ```text
 采集 harvest（每日定时 + 手动）
   ├── Codex       ~/.codex/memories/{MEMORY,memory_summary}.md
+  ├── Claude Code $CLAUDE_HOME/CLAUDE.md + projects/*/memory/*.md
+  ├── Cursor      $CURSOR_HOME/rules/*.{mdc,md} + .cursorrules
   ├── Hermes      $HERMES_HOME/memories/{MEMORY,USER}.md + memory.db（只读）
   ├── WorkBuddy   ~/.workbuddy-ai/{MEMORY,USER}.md
   └── Obsidian    $MEM_ROUTER_VAULT/AI共享记忆
@@ -72,6 +74,8 @@ mem sync                               # 生成 Obsidian 只读镜像
 | Agent | 默认文件 | 注入方式 |
 |---|---|---|
 | Codex | `~/.codex/AGENTS.md` | 文件末尾受控块（约 1400 字符） |
+| Claude Code | `$CLAUDE_HOME/CLAUDE.md` | 文件末尾受控块（约 1400 字符） |
+| Cursor | `$CURSOR_HOME/rules/mem-router.mdc` | 文件末尾受控块（约 1400 字符） |
 | DSH | `~/.dsh/AGENTS.md` | 文件顶部受控块（约 1400 字符） |
 | WorkBuddy | `~/.workbuddy-ai/MEMORY.md` | 文件顶部受控块（约 1200 字符） |
 | Hermes | `$HERMES_HOME/memories/MEMORY.md` | 末尾轻量指针块（约 260 字符，避免触发长度上限） |
@@ -83,6 +87,8 @@ mem sync                               # 生成 Obsidian 只读镜像
 | `MEM_ROUTER_HOME` | `~/.agent-memory` | 数据库、备份、日志与 `config.json` 目录 |
 | `MEM_ROUTER_VAULT` | `~/Documents/Obsidian` | Obsidian 仓库根目录 |
 | `HERMES_HOME` | `~/.hermes` | Hermes 主目录 |
+| `CLAUDE_HOME` | `~/.claude` | Claude Code 配置与项目记忆目录 |
+| `CURSOR_HOME` | `~/.cursor` | Cursor 规则目录 |
 
 ## 定时任务（Windows）
 

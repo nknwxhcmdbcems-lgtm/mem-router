@@ -9,7 +9,7 @@ English | [简体中文](README.zh-CN.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-brightgreen.svg)](#)
 
-MemRouter unifies persistent memory across multiple AI coding and productivity agents—such as **OpenAI Codex**, **Hermes**, **DeepSeek Harness (DSH)**, **WorkBuddy**, and **Obsidian**—using a single local SQLite FTS5 database, a lightweight `mem` CLI, and safe marker-bounded injection into each agent's native instruction files.
+MemRouter unifies persistent memory across multiple AI coding and productivity agents—such as **OpenAI Codex**, **Claude Code**, **Cursor**, **Hermes**, **DeepSeek Harness (DSH)**, **WorkBuddy**, and **Obsidian**—using a single local SQLite FTS5 database, a lightweight `mem` CLI, and safe marker-bounded injection into each agent's native instruction files.
 
 It does **not** replace any agent's native memory system. Instead, it harvests, deduplicates, ranks, and routes confirmed preferences, decisions, rules, and project context so every agent stays in sync.
 
@@ -34,6 +34,8 @@ Developers increasingly switch between multiple agents (Codex in the terminal, d
 ```text
 Harvest (scheduled daily or on-demand)
   ├── Codex       ~/.codex/memories/{MEMORY,memory_summary}.md
+  ├── Claude Code $CLAUDE_HOME/CLAUDE.md & projects/*/memory/*.md
+  ├── Cursor      $CURSOR_HOME/rules/*.{mdc,md} & .cursorrules
   ├── Hermes      $HERMES_HOME/memories/{MEMORY,USER}.md & memory.db (read-only)
   ├── WorkBuddy   ~/.workbuddy-ai/{MEMORY,USER}.md
   └── Obsidian    $MEM_ROUTER_VAULT/AI共享记忆/*.md
@@ -109,6 +111,8 @@ MemRouter only modifies text strictly inside `<!-- MEMROUTER:START --> ... <!-- 
 | Agent | Default File | Injection Mode |
 | --- | --- | --- |
 | **Codex** | `~/.codex/AGENTS.md` | Append full hot-memory block (~1,400 chars) |
+| **Claude Code** | `$CLAUDE_HOME/CLAUDE.md` | Append full hot-memory block (~1,400 chars) |
+| **Cursor** | `$CURSOR_HOME/rules/mem-router.mdc` | Append full hot-memory block (~1,400 chars) |
 | **DeepSeek Harness (DSH)** | `~/.dsh/AGENTS.md` | Prepend full hot-memory block (~1,400 chars) |
 | **WorkBuddy** | `~/.workbuddy-ai/MEMORY.md` | Prepend full hot-memory block (~1,200 chars) |
 | **Hermes** | `$HERMES_HOME/memories/MEMORY.md` | Append compact pointer block (~260 chars, respects 2,201-char cap) |
@@ -124,6 +128,8 @@ All default paths can be overridden via environment variables or `~/.agent-memor
 | `MEM_ROUTER_HOME` | `~/.agent-memory` | Directory for `mem.db`, `backups/`, `logs/`, and `config.json` |
 | `MEM_ROUTER_VAULT` | `~/Documents/Obsidian` | Obsidian vault root for harvesting & read-only mirror sync |
 | `HERMES_HOME` | `~/.hermes` | Hermes home directory |
+| `CLAUDE_HOME` | `~/.claude` | Claude Code config & project memories directory |
+| `CURSOR_HOME` | `~/.cursor` | Cursor rules directory |
 
 ---
 

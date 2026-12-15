@@ -5,7 +5,7 @@ import sqlite3
 from pathlib import Path
 
 from .. import config, store
-from . import codex, hermes, obsidian, workbuddy
+from . import claude_code, codex, cursor, hermes, obsidian, workbuddy
 from .base import Item
 
 
@@ -29,6 +29,12 @@ def collect(source: str, overrides: dict) -> list[Item]:
     if source == "codex":
         directory = Path(override) if override else config.HOME / ".codex" / "memories"
         return codex.parse(directory)
+    if source == "claude_code":
+        directory = Path(override) if override else config.CLAUDE_HOME
+        return claude_code.parse(directory)
+    if source == "cursor":
+        directory = Path(override) if override else config.CURSOR_HOME
+        return cursor.parse(directory)
     if source == "workbuddy":
         directory = Path(override) if override else config.HOME / ".workbuddy-ai"
         return workbuddy.parse(directory)
